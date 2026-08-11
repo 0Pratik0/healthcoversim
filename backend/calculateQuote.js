@@ -1,9 +1,5 @@
 // calculateQuote.js
-// This is the ONLY place premium math happens. The detail page calls this
-// every time it loads, using the raw inputs stored in SQLite. That way
-// there's a single source of truth instead of storing a stale calculated
-// number that could drift from the rules if they ever change.
-
+// This is the ONLY place premium math happens. 
 const HOSPITAL_PRICES = {
   None: 0,
   Basic: 90,
@@ -162,8 +158,6 @@ function round2(n) {
 /**
  * Validates raw input before we let calculateQuote touch it.
  * Returns an array of error strings. Empty array = valid.
- * Used by BOTH the frontend (for instant feedback) and the backend
- * (because the API must never trust the client).
  */
 function validateQuote(quote) {
   const errors = [];

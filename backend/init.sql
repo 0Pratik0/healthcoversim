@@ -1,8 +1,4 @@
--- init.sql
--- Run this once to create the database. From the backend/ folder:
---   sqlite3 healthcoversim.db < init.sql
--- (db.js also runs this automatically on server start, so this file
--- is mainly here so the marker can set the DB up independently too.)
+-- Run this once to create the database. 
 
 CREATE TABLE IF NOT EXISTS quotes (
   id INTEGER PRIMARY KEY AUTOINCREMENT,

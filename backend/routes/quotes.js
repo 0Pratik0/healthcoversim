@@ -5,8 +5,7 @@ const { calculateQuote, validateQuote } = require("../calculateQuote");
 
 const router = express.Router();
 
-// Fields we accept from the client. Keeps req.body from injecting
-// unexpected columns straight into SQL.
+// Fields we accept from the client. 
 const FIELDS = [
   "customer_name",
   "cover_type",
@@ -25,15 +24,13 @@ function pickFields(body) {
   const out = {};
   for (const f of FIELDS) out[f] = body[f] ?? null;
 
-  // Single cover never has a second applicant — force these to NULL
-  // regardless of what the client sent, per the spec's null-check rule.
+  // Single cover never has a second applicant, force these to NULL regardless of what the client sent.
   if (out.cover_type === "Single") {
     out.applicant2_age = null;
     out.applicant2_cover_history = null;
   }
   if (out.payment_frequency !== "Yearly") {
-    // discount is meaningless for Monthly; normalise to 0 so it can't
-    // sneak into a later calculation.
+    // discount is meaningless for Monthly, normalise to 0 so it can't sneak into a later calculation.
     out.annual_discount = 0;
   }
   return out;
